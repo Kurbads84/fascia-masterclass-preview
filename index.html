@@ -34,12 +34,12 @@
   /* type: two families, one scale */
   --font-text:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --font-accent:"Playfair Display",Georgia,serif;
-  --type-caption:13px; --type-label:14px; --type-body:16px; --type-lead:19px; --type-title:26px;
+  --type-micro:11px; --type-caption:13px; --type-label:14px; --type-body:16px; --type-lead:19px; --type-title:26px;
   --type-display:clamp(34px,5vw,58px);
 
   /* shape, size, motion */
   --radius-control:12px; --radius-card:24px;
-  --size-control:52px; --size-action:60px;
+  --size-control:52px; --size-action:60px; --size-timer:72px;
   --width-card:440px; --width-intro:800px;
   --motion:.16s cubic-bezier(.2,.7,.2,1);
 }
@@ -88,8 +88,11 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;backg
 .caption{font-size:var(--type-caption);line-height:1.4;color:var(--color-text-quiet)}
 .caption a,.msg a,.quiet a{color:inherit;text-underline-offset:3px}
 
-.count{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--space-2);font-size:var(--type-label);color:var(--color-text-quiet);font-variant-numeric:tabular-nums}
-.count b{font-weight:700;color:var(--color-text)}
+/* TIMER. Four boxes, as on the earlier version. */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-2)}
+.unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);height:var(--size-timer);border-radius:var(--radius-control);background:var(--color-field)}
+.unit b{font:700 var(--type-title)/1 var(--font-text);font-variant-numeric:tabular-nums}
+.unit span{font:400 var(--type-micro)/1 var(--font-text);letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-quiet)}
 
 .stack{display:flex;flex-direction:column;gap:var(--space-4)}
 .field{display:flex;flex-direction:column;gap:var(--space-1)}
@@ -113,8 +116,8 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;backg
 .links a:hover{color:var(--color-text)}
 
 /* Tall screens get more air. Short laptop screens keep the button in view. */
-@media (min-height:880px) and (min-width:561px){.page{gap:var(--space-8);padding-top:var(--space-9)}}
-@media (max-height:800px) and (min-width:561px){:root{--type-display:48px}.page{gap:var(--space-6);padding-top:var(--space-7)}}
+@media (min-height:960px) and (min-width:561px){.page{gap:var(--space-8);padding-top:var(--space-9)}}
+@media (max-height:800px) and (min-width:561px){:root{--type-display:48px;--size-timer:64px}.page{gap:var(--space-6);padding-top:var(--space-6)}}
 @media (max-width:560px){
   .page{padding:var(--space-6) var(--space-4) var(--space-9)}
   .card{padding:var(--space-5)}
@@ -137,8 +140,14 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;backg
       <h2 id="title" aria-live="polite">Sunday 27 December</h2>
       <p class="lead" id="lead" hidden></p>
       <p class="quiet" id="quiet">19:00 Madrid · 1 PM New York</p>
-      <p class="count" id="count" role="timer" hidden>Starts in <span><b>0</b>d</span> <span><b>00</b>h</span> <span><b>00</b>m</span> <span><b>00</b>s</span></p>
       <p class="soft" id="sub" aria-live="polite" hidden></p>
+    </div>
+
+    <div class="count" id="count" role="timer" hidden>
+      <div class="unit"><b>00</b><span>Days</span></div>
+      <div class="unit"><b>00</b><span>Hours</span></div>
+      <div class="unit"><b>00</b><span>Min</span></div>
+      <div class="unit"><b>00</b><span>Sec</span></div>
     </div>
 
     <form class="stack" id="signup" novalidate>
@@ -299,17 +308,16 @@ const CONFIG = {
   }
   form.addEventListener("submit", (e) => { e.preventDefault(); if (!save.disabled) send(); });
 
-  // Countdown, with each unit next to its number. At the start the card says "Live now", after the end that it has ended.
+  // Countdown in four boxes. At the start the card says "Live now", after the end that it has ended.
   const nums = [...count.querySelectorAll("b")], forced = q.get("show");
   function tick() {
     const t = now(), left = start.getTime() - t;
     if (t >= end.getTime() || left <= 0) { clearInterval(timer); return view(t >= end.getTime() ? "over" : "live"); }
     const s = Math.floor(left / 1000);
     [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60].forEach((n, i) => {
-      const text = i ? String(n).padStart(2, "0") : String(n);
+      const text = String(n).padStart(2, "0");
       if (nums[i].textContent !== text) nums[i].textContent = text;
     });
-    nums[0].parentElement.hidden = s < 86400;
   }
   view(C.signup === "paused" ? "paused" : "open");
   const timer = setInterval(tick, 1000);
