@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Free live masterclass on fascia training | Brotherofmuug</title>
+<meta name="description" content="Free live masterclass on Zoom with Brotherofmuug. Sunday 27 December, 19:00 Madrid time.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free live masterclass on fascia training | Brotherofmuug">
+<meta property="og:description" content="Free live masterclass on Zoom with Brotherofmuug. Sunday 27 December, 19:00 Madrid time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+/* ------------------------------------------------------------------
+   TOKENS. The only place a raw value is written.
+   Everything below uses these names, never a colour or a pixel gap of its own.
+   The page is light or dark by the data-theme word on the <html> line.
+   ------------------------------------------------------------------ */
+:root{
+  /* colours by name */
+  --white:#ffffff; --cream-50:#f7f4ea; --sand-500:#9c957e;
+  --ink-900:#14110a; --ink-700:#3d392c; --ink-500:#6b6654;
+  --black:#050505; --coal-800:#161613; --coal-700:#22211d; --coal-400:#6e6b5f;
+  --bone-100:#f4f1e6; --bone-300:#c4c0b1; --bone-500:#96927f;
+  --gold-400:#f5d24a; --gold-500:#f2c832; --gold-300:#e3c655; --gold-600:#deb41f; --gold-700:#a37c12; --gold-800:#7a5c0a;
+  --red-700:#b3261e; --red-300:#ffb4a8;
+
+  /* spacing scale */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+  --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px; --space-10:128px;
+
+  /* type: two families, one scale */
+  --font-text:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-accent:"Playfair Display",Georgia,serif;
+  --type-micro:11px; --type-caption:13px; --type-label:14px; --type-body:16px; --type-lead:19px; --type-title:26px;
+  --type-display:clamp(34px,5vw,58px);
+
+  /* shape, size, motion */
+  --radius-control:12px; --radius-card:24px;
+  --size-control:52px; --size-action:60px; --size-timer:72px;
+  --width-card:440px; --width-intro:800px;
+  --motion:.16s cubic-bezier(.2,.7,.2,1);
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --color-page:var(--white); --color-surface:var(--cream-50);
+  --color-field:var(--white); --color-field-line:var(--sand-500);
+  --color-text:var(--ink-900); --color-text-soft:var(--ink-700); --color-text-quiet:var(--ink-500);
+  --color-action:var(--gold-500); --color-action-hover:var(--gold-600); --color-on-action:var(--ink-900);
+  --color-brand:var(--gold-700); --color-focus:var(--gold-800); --color-danger:var(--red-700);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --color-page:var(--black); --color-surface:var(--coal-800);
+  --color-field:var(--coal-700); --color-field-line:var(--coal-400);
+  --color-text:var(--bone-100); --color-text-soft:var(--bone-300); --color-text-quiet:var(--bone-500);
+  --color-action:var(--gold-400); --color-action-hover:var(--gold-500); --color-on-action:var(--ink-900);
+  --color-brand:var(--gold-300); --color-focus:var(--gold-400); --color-danger:var(--red-300);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--color-page);color:var(--color-text);font:400 var(--type-body)/1.5 var(--font-text);-webkit-font-smoothing:antialiased}
+
+/* LAYOUT. Each parent owns its padding and the gap between its children. Children carry no margins. */
+.top{display:flex;justify-content:center;padding:var(--space-5) var(--space-5) 0}
+.page{flex:1;display:flex;flex-direction:column;align-items:center;gap:var(--space-7);padding:var(--space-8) var(--space-5) var(--space-10)}
+.foot{padding:var(--space-5);text-align:center;font-size:var(--type-caption);color:var(--color-text-quiet)}
+
+.wordmark{font:700 var(--type-caption)/1 var(--font-text);letter-spacing:.16em;text-transform:uppercase;color:var(--color-brand)}
+
+/* INTRO. Centred. The headline and its line sit 4px apart, like one item. */
+.intro{display:flex;flex-direction:column;gap:var(--space-1);max-width:var(--width-intro);text-align:center}
+.intro h1{font:800 var(--type-display)/1.06 var(--font-text);letter-spacing:-.03em;text-wrap:balance}
+.intro h1 em{font-family:var(--font-accent);font-style:italic;font-weight:500;font-size:1.08em;letter-spacing:-.01em;color:var(--color-brand)}
+.intro p{font-size:var(--type-lead);color:var(--color-text-soft);text-wrap:balance}
+
+/* CARD. Left-aligned from the date to the button. Never wider than --width-card. */
+.card{display:flex;flex-direction:column;gap:var(--space-5);width:100%;max-width:var(--width-card);padding:var(--space-6);border-radius:var(--radius-card);background:var(--color-surface)}
+.pair{display:flex;flex-direction:column;gap:var(--space-1)}
+.pair h2{font:700 var(--type-title)/1.15 var(--font-text);letter-spacing:-.02em}
+.lead{font:600 var(--type-lead)/1.35 var(--font-text)}
+.soft{color:var(--color-text-soft)}
+.quiet{font-size:var(--type-label);color:var(--color-text-quiet)}
+.caption{font-size:var(--type-caption);line-height:1.4;color:var(--color-text-quiet)}
+.caption a,.msg a,.quiet a{color:inherit;text-underline-offset:3px}
+
+/* TIMER. Four boxes, as on the earlier version. */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-2)}
+.unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);height:var(--size-timer);border-radius:var(--radius-control);background:var(--color-field)}
+.unit b{font:700 var(--type-title)/1 var(--font-text);font-variant-numeric:tabular-nums}
+.unit span{font:400 var(--type-micro)/1 var(--font-text);letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-quiet)}
+
+.stack{display:flex;flex-direction:column;gap:var(--space-4)}
+.field{display:flex;flex-direction:column;gap:var(--space-1)}
+.field label{font:600 var(--type-label)/1.4 var(--font-text);color:var(--color-text-soft)}
+.field input{width:100%;min-width:0;height:var(--size-control);padding:0 var(--space-4);border:1px solid var(--color-field-line);border-radius:var(--radius-control);background:var(--color-field);color:var(--color-text);font:400 var(--type-body)/1 var(--font-text);transition:border-color var(--motion),opacity var(--motion)}
+.field input:focus{outline:2px solid var(--color-focus);outline-offset:1px}
+.field input[aria-invalid="true"]{border-color:var(--color-danger)}
+.field input:read-only{opacity:.55}
+.msg{font-size:var(--type-caption);line-height:1.4;color:var(--color-danger)}
+
+/* BUTTON. One component. Default hugs its words; the large size is the one main action of a screen. */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:var(--size-control);padding:0 var(--space-6);border:0;border-radius:var(--radius-control);background:var(--color-action);color:var(--color-on-action);font:700 var(--type-body)/1 var(--font-text);text-decoration:none;cursor:pointer;transition:background-color var(--motion),opacity var(--motion)}
+.btn[data-size="large"]{width:100%;height:var(--size-action);font-size:var(--type-lead)}
+.btn:hover{background:var(--color-action-hover)}
+.btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+.btn:disabled{opacity:.55;cursor:progress}
+
+/* Small actions are text links, not buttons. */
+.links{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-5);font-size:var(--type-label)}
+.links a{color:var(--color-text-soft);text-underline-offset:3px;transition:color var(--motion)}
+.links a:hover{color:var(--color-text)}
+
+/* Tall screens get more air. Short laptop screens keep the button in view. */
+@media (min-height:960px) and (min-width:561px){.page{gap:var(--space-8);padding-top:var(--space-9)}}
+@media (max-height:800px) and (min-width:561px){:root{--type-display:48px;--size-timer:64px}.page{gap:var(--space-6);padding-top:var(--space-6)}}
+@media (max-width:560px){
+  .page{padding:var(--space-6) var(--space-4) var(--space-9)}
+  .card{padding:var(--space-5)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><span class="wordmark">Brotherofmuug</span></header>
+
+<main class="page">
+  <div class="intro">
+    <h1>How To <em>Grow Taller Through Fascia Optimization</em></h1>
+    <p>Free live masterclass on Zoom with Brotherofmuug</p>
+  </div>
+
+  <section class="card" id="seat" data-state="open">
+    <div class="pair">
+      <h2 id="title" aria-live="polite">Sunday 27 December</h2>
+      <p class="lead" id="lead" hidden></p>
+      <p class="quiet" id="quiet">19:00 Madrid · 1 PM New York</p>
+      <p class="soft" id="sub" aria-live="polite" hidden></p>
+    </div>
+
+    <div class="count" id="count" role="timer" hidden>
+      <div class="unit"><b>00</b><span>Days</span></div>
+      <div class="unit"><b>00</b><span>Hours</span></div>
+      <div class="unit"><b>00</b><span>Min</span></div>
+      <div class="unit"><b>00</b><span>Sec</span></div>
+    </div>
+
+    <form class="stack" id="signup" novalidate>
+      <div class="field">
+        <label for="f-name">First name</label>
+        <input id="f-name" name="name" type="text" autocomplete="given-name" maxlength="60" aria-describedby="e-name">
+        <p class="msg" id="e-name" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" aria-describedby="e-email">
+        <p class="msg" id="e-email" hidden></p>
+        <p class="caption">Your name and email go to Brotherofmuug, for news about this masterclass.</p>
+      </div>
+      <input name="company" type="text" tabindex="-1" autocomplete="off" hidden>
+      <input name="masterclass" id="f-start" type="hidden">
+      <button class="btn" data-size="large" id="save" type="submit">Save my seat</button>
+      <p class="msg" id="e-send" hidden>Your seat was not saved. Try again, or <a data-tg>join the Telegram channel</a>.</p>
+    </form>
+
+    <div class="stack" id="next" hidden>
+      <a class="btn" data-size="large" id="join" data-tg>Join the Telegram channel</a>
+      <div class="pair" id="cal">
+        <p class="quiet" id="recap"></p>
+        <p class="links"><a id="cal-google" target="_blank" rel="noopener">Add to Google Calendar</a><a id="cal-file">Download calendar file</a></p>
+      </div>
+    </div>
+
+    <noscript><p class="quiet">Turn on JavaScript to save your seat, or <a href="https://t.me/+VE93d1e2MP5mNTcx">join the Telegram channel</a>.</p></noscript>
+  </section>
+</main>
+
+<footer class="foot">© 2026 Brotherofmuug</footer>
+
+<script>
+/* ------------------------------------------------------------------
+   SETTINGS. Everything you may want to change is in this one block.
+   For the next masterclass: change "start" and "cities". Nothing else.
+   ------------------------------------------------------------------ */
+const CONFIG = {
+  // Start of the masterclass in UTC. 18:00 UTC is 19:00 in Madrid.
+  // The date, the countdown, "your time" and the calendar links follow it.
+  start: "2026-12-27T18:00:00Z",
+
+  // Length in minutes. Not shown on the page. Used for the calendar entry,
+  // and after this time the page says the masterclass has ended.
+  lengthMinutes: 90,
+
+  // The hours as they are shown, same as in his Telegram post of 21 Dec.
+  cities: [
+    { time: "19:00", city: "Madrid" },
+    { time: "1 PM", city: "New York" },
+  ],
+
+  // Where "Join the Telegram channel" goes: the channel his own post of 21 Dec
+  // (t.me/brotherofmuug/930) asks people to join for this masterclass.
+  telegramAddress: "https://t.me/+VE93d1e2MP5mNTcx",
+
+  // Where sign-ups are saved (POST: name, email, masterclass).
+  // EMPTY: nothing is saved, the button only moves on to the Telegram step.
+  formAddress: "",
+
+  // "open" or "paused". Paused hides the form and keeps the Telegram button.
+  signup: "open",
+};
+
+(function () {
+  const C = CONFIG, q = new URLSearchParams(location.search), t0 = Date.now();
+  const $ = (id) => document.getElementById(id);
+  const put = (el, text) => { el.textContent = text; el.hidden = !text; };
+  // For checking: "?now=2026-12-27T18:05:00Z" shows the page at another time,
+  // "?show=done" (or live, over, paused, saving, error, empty) shows one state.
+  const now = () => (q.get("now") ? new Date(q.get("now")).getTime() + (Date.now() - t0) : Date.now());
+  const start = new Date(C.start), end = new Date(start.getTime() + C.lengthMinutes * 60000);
+
+  // The day in Madrid, the hours as written, and the visitor's own time.
+  const dayOf = (d, zone) => {
+    const o = {};
+    new Intl.DateTimeFormat("en-GB", { timeZone: zone, weekday: "long", day: "numeric", month: "long" })
+      .formatToParts(d).forEach((p) => (o[p.type] = p.value));
+    return o.weekday + " " + o.day + " " + o.month;
+  };
+  const day = dayOf(start, "Europe/Madrid");
+  const cities = C.cities.map((c) => c.time + " " + c.city).join(" · ");
+  let yours = "", recap = day + " · " + cities;
+  try {
+    const mine = dayOf(start);
+    const clock = start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).toLowerCase();
+    yours = (mine === day ? "" : mine + ", ") + clock + " your time";
+    recap = mine + ", " + clock + " your time";
+  } catch (e) {}
+
+  // What the card says in each state. One name per thing: masterclass, seat, Telegram channel, Zoom link.
+  const TEXT = {
+    open:   { title: day, lead: yours, quiet: cities, sub: "" },
+    paused: { title: day, lead: yours, quiet: cities, sub: "Sign-up is paused. The Zoom link is posted in the Telegram channel." },
+    done:   { title: "Your seat is saved", lead: "", quiet: "", sub: "One step left: join the Telegram channel. The Zoom link is posted there." },
+    live:   { title: "Live now", lead: "", quiet: "", sub: "The Zoom link is posted in the Telegram channel." },
+    over:   { title: "This masterclass has ended", lead: "", quiet: "", sub: "The next date is posted in the Telegram channel first." },
+  };
+  const card = $("seat"), count = $("count"), form = $("signup"), save = $("save");
+  function view(state) {
+    const x = TEXT[state];
+    card.dataset.state = state;
+    put($("title"), x.title); put($("lead"), x.lead); put($("quiet"), x.quiet); put($("sub"), x.sub);
+    count.hidden = !(state === "open" || state === "paused");
+    form.hidden = state !== "open";
+    $("next").hidden = state === "open";
+    $("cal").hidden = !(state === "done" || state === "paused");
+  }
+
+  // Links: the Telegram channel and the two calendar links.
+  document.querySelectorAll("[data-tg]").forEach((a) => { a.href = C.telegramAddress; a.target = "_blank"; a.rel = "noopener"; });
+  const stamp = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const calTitle = "Live masterclass on fascia training, Brotherofmuug";
+  const calText = "The Zoom link is posted in the Telegram channel: " + C.telegramAddress;
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Brotherofmuug//Masterclass//EN", "BEGIN:VEVENT",
+    "UID:masterclass-" + stamp(start) + "@brotherofmuug", "DTSTAMP:" + stamp(new Date()), "DTSTART:" + stamp(start),
+    "DTEND:" + stamp(end), "SUMMARY:" + calTitle, "DESCRIPTION:" + calText, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  $("cal-google").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(calTitle) +
+    "&dates=" + stamp(start) + "/" + stamp(end) + "&details=" + encodeURIComponent(calText);
+  $("cal-file").href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  $("cal-file").download = "masterclass.ics";
+  $("recap").textContent = recap;
+  $("f-start").value = C.start;
+
+  // The form. Empty and wrong fields say what to do, under the field they belong to.
+  const RULES = [
+    ["f-name", "e-name", (v) => (v ? "" : "Enter your first name")],
+    ["f-email", "e-email", (v) => (!v ? "Enter your email" : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Enter a full email, like name@mail.com")],
+  ];
+  function check(rule) {
+    const el = $(rule[0]), msg = rule[2](el.value.trim());
+    put($(rule[1]), msg);
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+    return msg ? el : null;
+  }
+  RULES.forEach((rule) => $(rule[0]).addEventListener("input", () => { if ($(rule[0]).getAttribute("aria-invalid") === "true") check(rule); }));
+  function busy(on) {
+    save.disabled = on; save.textContent = on ? "Saving…" : "Save my seat";
+    form.setAttribute("aria-busy", on ? "true" : "false");
+    RULES.forEach((rule) => ($(rule[0]).readOnly = on));
+  }
+  function done() { view("done"); $("join").focus({ preventScroll: true }); }
+  async function send() {
+    const wrong = RULES.map(check).filter(Boolean);
+    if (wrong.length) return wrong[0].focus();
+    RULES.forEach((rule) => ($(rule[0]).value = $(rule[0]).value.trim()));
+    if (form.company.value) return done();   // the hidden field only robots fill in
+    if (!C.formAddress) { console.warn("Sign-up is not connected: nothing was saved."); return done(); }
+    $("e-send").hidden = true; busy(true);
+    try {
+      await fetch(C.formAddress, { method: "POST", mode: "no-cors", body: new FormData(form) });
+      busy(false); done();
+    } catch (e) {
+      busy(false); $("e-send").hidden = false;
+    }
+  }
+  form.addEventListener("submit", (e) => { e.preventDefault(); if (!save.disabled) send(); });
+
+  // Countdown in four boxes. At the start the card says "Live now", after the end that it has ended.
+  const nums = [...count.querySelectorAll("b")], forced = q.get("show");
+  function tick() {
+    const t = now(), left = start.getTime() - t;
+    if (t >= end.getTime() || left <= 0) { clearInterval(timer); return view(t >= end.getTime() ? "over" : "live"); }
+    const s = Math.floor(left / 1000);
+    [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60].forEach((n, i) => {
+      const text = String(n).padStart(2, "0");
+      if (nums[i].textContent !== text) nums[i].textContent = text;
+    });
+  }
+  view(C.signup === "paused" ? "paused" : "open");
+  const timer = setInterval(tick, 1000);
+  tick();
+  if (forced === "saving") busy(true);
+  else if (forced === "error") $("e-send").hidden = false;
+  else if (forced === "empty") RULES.forEach(check);
+  else if (TEXT[forced]) { clearInterval(timer); view(forced); }
+})();
+</script>
+</body>
+</html>
