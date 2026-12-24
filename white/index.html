@@ -11,7 +11,7 @@
 <meta property="og:description" content="Live with Andreas, Brother of MUUG. How to use fascial tension to stand at your absolute tallest.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#fad749;--gold2:#d4b53e;--bg:#050505;--mono:"Courier Prime","Courier New",monospace;--sans:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--serif:"Playfair Display",Georgia,serif}
 *{box-sizing:border-box;margin:0}
@@ -165,6 +165,46 @@ h1.v4 .gold{font-size:1.06em;line-height:1;margin-left:0;white-space:normal}
 .sec.v4.hostsec h2{text-align:left;margin-bottom:14px}
 @media (max-width:760px){.host{grid-template-columns:1fr;gap:22px}.host img{max-width:300px;margin:0 auto;display:block}.sec.v4.hostsec h2{text-align:center}.learn li{font-size:16px}}
 
+/* Clean pass (Kris, 24 Dec): more empty space, no eyebrows, no decoration lines, two fonts, clear buttons. */
+:root{--mono:var(--sans)}
+html{scroll-behavior:smooth}
+body::after{display:none}
+.pill,.label,.dot,.checks,.under{display:none !important}
+.bar{border-bottom:0;height:64px}
+.brand{letter-spacing:.14em;font-size:13px}
+.gold{text-shadow:none}
+.hero{padding-top:clamp(64px,10vw,130px);padding-bottom:clamp(110px,15vw,200px)}
+h1,h1.v4{margin-top:0}
+h1.v4{font-size:clamp(34px,5.6vw,62px);line-height:1.08}
+.sub{margin-top:28px;font-size:19px;line-height:1.5;color:#b5b5b5}
+.seat{margin-top:72px;border:0;box-shadow:none;background:rgba(255,255,255,.055);padding:44px 34px 38px;border-radius:26px;scroll-margin-top:90px}
+.date{margin-top:0}
+.unit{border:0;background:rgba(255,255,255,.06)}
+.unit > span{letter-spacing:.06em}
+.cta{height:68px;border-radius:14px;font-size:19px;font-weight:800;background:#f5d24a;box-shadow:none}
+.cta:hover{background:#ffe066}
+.sec,.sec.v4{padding:0 0 clamp(110px,15vw,200px)}
+h2{margin-top:0}
+.learn{gap:34px;margin-top:64px;max-width:660px}
+.learn li{border:0;background:none;padding:0;font-size:19px;line-height:1.55;box-shadow:none}
+.learn li::before{display:none}
+.learn b{display:block;margin-bottom:4px;font-size:21px}
+.go{margin-top:72px;max-width:460px}
+.host{gap:72px;margin-top:0}
+.host p.yr{border-left:0;padding-left:0;margin-bottom:22px}
+.sec.v4.hostsec h2{margin-bottom:26px}
+.ba{border:0}
+.ba .tag{font:600 13px/1 var(--sans);letter-spacing:0;color:#fff;background:rgba(0,0,0,.62)}
+.hint{text-transform:none;letter-spacing:0;font:500 13px/1 var(--sans);color:#8f8f8f}
+.end{padding:0 0 clamp(110px,15vw,180px)}
+.end .cta{width:100%;max-width:460px;margin-left:auto;margin-right:auto}
+footer{border-top:0}
+.stick{display:none}
+@media (max-width:760px){.host{gap:36px}.learn li{font-size:17px}.learn b{font-size:19px}.seat{padding:34px 22px 30px}
+.stick{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;transition:transform .25s,opacity .25s}
+.stick.off{transform:translateY(130%);opacity:0;pointer-events:none}
+.stick .cta{margin:0;box-shadow:0 14px 34px rgba(0,0,0,.5)}}
+
 /* White version: same page, light colours. */
 :root{--gold:#b8901f;--gold2:#9a7614;--bg:#ffffff}
 body{color:#14110a}
@@ -177,13 +217,14 @@ body::after{background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1p
 .pill{border-color:rgba(154,118,20,.4);background:rgba(212,175,55,.13)}
 h1{color:#14110a}
 h1.v4 .name{color:#5c5645}
-.sub{color:#55503f}.sub b{color:#14110a}
-.seat{border:1px solid rgba(154,118,20,.34);background:linear-gradient(180deg,#fff6d6 0%,#fffdf6 36%,#fff 78%);box-shadow:0 30px 80px -30px rgba(120,90,10,.38),0 2px 0 rgba(255,255,255,.9) inset}
+.seat{border:0;background:#f6f3e8;box-shadow:none}
 .times span{color:#3d392c}
 .yours{color:#7a745f}
-.unit{border:1px solid rgba(0,0,0,.09);background:linear-gradient(180deg,#fff,#f5f1e3)}
+.unit{border:0;background:#fff}
 .unit > span{color:#7a745f}
-.cta{box-shadow:0 14px 30px -12px rgba(160,120,10,.6),inset 0 1px 0 rgba(255,255,255,.6)}
+.cta{box-shadow:none;background:#f2c832}
+.cta:hover{background:#ffd84d}
+.stick .cta{box-shadow:0 14px 34px rgba(60,45,5,.3)}
 .note{color:#6f6a58}
 .note.err{color:#b3261e}
 .checks li{color:#3d392c}
@@ -195,14 +236,15 @@ h1.v4 .name{color:#5c5645}
 .prog{background:rgba(0,0,0,.08)}
 .donetext{color:#3d392c}
 .livebox{border-color:rgba(154,118,20,.35);background:rgba(212,175,55,.12)}
-.learn li{border:1px solid rgba(154,118,20,.26);background:#fff;color:#3d392c;box-shadow:0 14px 30px -24px rgba(60,45,5,.45)}
+.learn li{color:#3d392c}
 .learn li::before{background:#b8901f}
 .learn b{color:#14110a}
 .host p{color:#3d392c}
 .host p.yr{border-left-color:rgba(154,118,20,.5)}
 .host p.yr b{color:#14110a}
-.ba{border-color:rgba(154,118,20,.45);background:#eee;box-shadow:0 24px 50px -30px rgba(60,45,5,.5)}
-.hint{color:#8a7a45}
+.ba{background:#eee}
+.hint{color:#7a745f}
+.sub{color:#55503f}
 footer{color:#8d8773;border-top:1px solid rgba(0,0,0,.07)}
 </style>
 </head>
@@ -217,8 +259,8 @@ footer{color:#8d8773;border-top:1px solid rgba(0,0,0,.07)}
   <section class="hero">
     <div class="text">
       <p class="pill"><i class="dot"></i><span data-f="pill-v4">Free live fascia masterclass</span></p>
-      <h1 class="v4"><span class="name">The Fascia Masterclass:</span>How To <em class="gold">Grow Taller Through Fascia Optimization</em><span hidden><span data-f="h-a"></span><span data-f="h-b"></span><span data-f="h-c"></span></span></h1>
-      <p class="sub">I&#x27;ll show you live on Zoom what holds people back, and walk you through toe, hop and standing exercises for fascia.</p>
+      <h1 class="v4">How To <em class="gold">Grow Taller Through Fascia Optimization</em><span hidden><span data-f="h-a"></span><span data-f="h-b"></span><span data-f="h-c"></span></span></h1>
+      <p class="sub">Free live masterclass on Zoom with Andreas.</p>
     </div>
 
     <aside class="seat" id="seat">
@@ -275,7 +317,7 @@ footer{color:#8d8773;border-top:1px solid rgba(0,0,0,.07)}
     </div>
   </section>
 
-  <section class="sec v4"><h2>What you&#x27;ll learn <em class="gold">live on Sunday 27 December</em></h2><ul class="learn"><li><b>What holds people back:</b> the part fascia and posture play in how tall you stand.</li><li><b>Toe retraction and double leg hops:</b> how to do both, and what they have to do with your fascia.</li><li><b>The standing fascial tension exercise:</b> what fascial tension is, and how to create it while you stand.</li><li><b>Modern shoes and adhesions:</b> how shoes compress the feet, and what causes fascial adhesions.</li><li><b>The three phases:</b> why you shouldn&#x27;t skip steps, and what happens in phase 1, &quot;the fascial metamorphosis&quot;.</li></ul><div class="go"><a class="cta" href="#seat">Save my free seat</a></div></section>
+  <section class="sec v4"><h2>What you&#x27;ll learn <em class="gold">live on Sunday 27 December</em></h2><ul class="learn"><li><b>What holds people back</b> The part fascia and posture play in how tall you stand.</li><li><b>Toe retraction and double leg hops</b> How to do both, and what they have to do with your fascia.</li><li><b>The standing fascial tension exercise</b> What fascial tension is, and how to create it while you stand.</li><li><b>Modern shoes and adhesions</b> How shoes compress the feet, and what causes fascial adhesions.</li><li><b>The three phases</b> Why you shouldn&#x27;t skip steps, and what happens in phase 1, &quot;the fascial metamorphosis&quot;.</li></ul><div class="go"><a class="cta" href="#seat">Save my free seat</a></div></section>
   <section class="sec v4 hostsec"><div class="host"><div><div class="ba" style="--p:50%"><img src="assets/andreas-after.jpg" alt="Andreas after" loading="lazy"><img class="top" src="assets/andreas-before.jpg" alt="Andreas in December 2024" loading="lazy"><span class="tag l">Dec 2024</span><span class="tag r">After</span><i class="knob"></i><input type="range" min="0" max="100" value="50" aria-label="Slide to compare Andreas in December 2024 and after" oninput="this.parentNode.style.setProperty('--p',this.value+'%')"></div><p class="hint">Slide to compare</p></div><div><p class="label">Your host</p><h2>Andreas, <em class="gold">Brother of MUUG</em></h2><p>I&#x27;m Andreas. Online you know me as Brotherofmuug. I coach people one to one on height and looks through fascia training. I call it the MUUG Protocol.</p><p class="yr"><b>2021</b>I played football, trained in the gym and did what everyone tells you to do. Then my health went downhill.</p><p class="yr"><b>2024</b>I followed the gurus in Dubai and Bali. By December I did not want to go outside.</p><p class="yr"><b>January 2025</b>I stopped the damage and started doing things in the right order.</p><p>On Sunday I&#x27;m live on Zoom, and it&#x27;s free. Join the Telegram when you sign up, because that&#x27;s where I send the link.</p></div></div></section>
 
   <section class="end">
@@ -283,6 +325,7 @@ footer{color:#8d8773;border-top:1px solid rgba(0,0,0,.07)}
     <h2>Be there <span class="gold">live.</span></h2>
     <a class="cta" id="end-cta" href="https://t.me/brotherofmuug" target="_blank" rel="noopener">Save my free seat</a>
   </section>
+<div class="stick off" id="stick"><a class="cta" href="#seat">Save my free seat</a></div>
 </main>
 
 <footer>© 2026 Brotherofmuug</footer>
@@ -519,6 +562,7 @@ const CONFIG = {
   const timer = setInterval(tick, 1000);
   tick();
 })();
+;(() => { const st = document.getElementById("stick"), seatEl = document.getElementById("seat"); if (!st || !("IntersectionObserver" in window)) return; new IntersectionObserver((es) => st.classList.toggle("off", es[0].isIntersecting), { threshold: 0.1 }).observe(seatEl); })();
 </script>
 </body>
 </html>
