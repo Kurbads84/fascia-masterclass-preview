@@ -130,7 +130,7 @@ footer{position:relative;z-index:1;padding:26px 20px 40px;text-align:center;font
 
 /* Version 4: one centred column, in the order of the reference page. */
 .hero{display:block;max-width:880px;margin:0 auto;text-align:center}
-.pill{display:flex;justify-content:center;width:100%;border-radius:12px;padding-top:11px;padding-bottom:11px}
+#seat-main .cal{display:none}
 h1.v4{font-size:clamp(30px,5.2vw,52px);line-height:1.12;letter-spacing:-.02em}
 h1.v4 .name{display:block;font-size:.62em;letter-spacing:.01em;color:#cfc9b0;margin-bottom:.35em;white-space:normal}
 h1.v4 .gold{font-size:1.06em;line-height:1;margin-left:0;white-space:normal}
@@ -235,7 +235,7 @@ h1.v4 .gold{font-size:1.06em;line-height:1;margin-left:0;white-space:normal}
     </div>
   </section>
 
-  <section class="sec v4"><p class="label">Free live masterclass</p><h2>What you&#x27;ll learn <em class="gold">live on Sunday 27 December</em></h2><ul class="learn"><li><b>What holds people back:</b> the part fascia and posture play in how tall you stand.</li><li><b>Toe retraction and double leg hops:</b> how to do both, and what they have to do with your fascia.</li><li><b>The standing fascial tension exercise:</b> what fascial tension is, and how to create it while you stand.</li><li><b>Modern shoes and adhesions:</b> how shoes compress the feet, and what causes fascial adhesions.</li><li><b>The three phases:</b> why you shouldn&#x27;t skip steps, and what happens in phase 1, &quot;the fascial metamorphosis&quot;.</li></ul><div class="go"><a class="cta" href="#seat">Save my free seat</a></div></section>
+  <section class="sec v4"><h2>What you&#x27;ll learn <em class="gold">live on Sunday 27 December</em></h2><ul class="learn"><li><b>What holds people back:</b> the part fascia and posture play in how tall you stand.</li><li><b>Toe retraction and double leg hops:</b> how to do both, and what they have to do with your fascia.</li><li><b>The standing fascial tension exercise:</b> what fascial tension is, and how to create it while you stand.</li><li><b>Modern shoes and adhesions:</b> how shoes compress the feet, and what causes fascial adhesions.</li><li><b>The three phases:</b> why you shouldn&#x27;t skip steps, and what happens in phase 1, &quot;the fascial metamorphosis&quot;.</li></ul><div class="go"><a class="cta" href="#seat">Save my free seat</a></div></section>
   <section class="sec v4 hostsec"><div class="host"><div><div class="ba" style="--p:50%"><img src="assets/andreas-after.jpg" alt="Andreas after" loading="lazy"><img class="top" src="assets/andreas-before.jpg" alt="Andreas in December 2024" loading="lazy"><span class="tag l">Dec 2024</span><span class="tag r">After</span><i class="knob"></i><input type="range" min="0" max="100" value="50" aria-label="Slide to compare Andreas in December 2024 and after" oninput="this.parentNode.style.setProperty('--p',this.value+'%')"></div><p class="hint">Slide to compare</p></div><div><p class="label">Your host</p><h2>Andreas, <em class="gold">Brother of MUUG</em></h2><p>I&#x27;m Andreas. Online you know me as Brotherofmuug. I coach people one to one on height and looks through fascia training. I call it the MUUG Protocol.</p><p class="yr"><b>2021</b>I played football, trained in the gym and did what everyone tells you to do. Then my health went downhill.</p><p class="yr"><b>2024</b>I followed the gurus in Dubai and Bali. By December I did not want to go outside.</p><p class="yr"><b>January 2025</b>I stopped the damage and started doing things in the right order.</p><p>On Sunday I&#x27;m live on Zoom, and it&#x27;s free. Join the Telegram when you sign up, because that&#x27;s where I send the link.</p></div></div></section>
 
   <section class="end">
@@ -441,7 +441,9 @@ const CONFIG = {
   last.addEventListener("click", () => { if (withForm && phase === "before" && form.hidden) openForm(); });
   form.addEventListener("submit", (e) => { e.preventDefault(); send(); });
   if (show === "form") form.hidden = false;
-  if (withForm && phase === "before" && form.hidden) openForm();   // version 4: the form is open from the start
+  if (withForm && phase === "before" && form.hidden) {   // version 4: the form is open from the start, without jumping into the first field
+    const f = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function () {}; openForm(); setTimeout(() => { HTMLElement.prototype.focus = f; }, 600);
+  }
   if (show === "done") done();
 
   // Countdown. At the start it turns into "live now"; after the end it points to the next date.
